@@ -1,0 +1,23 @@
+[toolchain]
+
+[features]
+seeds = false
+skip-lint = false
+
+[programs.localnet]
+nav_oracle = "6CKo2j9LGAZBdagg5hzJ8eb62ChD9LF2QoonknCnWqf9"
+compliance_hook = "EAFQYewKoKB3JzfoKV1jkQJ1LYvyeeqVoTTiEoYgNvPo"
+
+[programs.devnet]
+nav_oracle = "6CKo2j9LGAZBdagg5hzJ8eb62ChD9LF2QoonknCnWqf9"
+compliance_hook = "EAFQYewKoKB3JzfoKV1jkQJ1LYvyeeqVoTTiEoYgNvPo"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[workspace]
+members = ["programs/nav-oracle", "programs/compliance-hook"]

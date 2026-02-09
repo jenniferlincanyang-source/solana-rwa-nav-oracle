@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RWA NAV 更新机制 · 闭环流程图</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="root">
+    <header class="header">
+      <h1>RWA NAV 更新机制</h1>
+      <p class="subtitle">线下估值 → 数据签名 → 链上验证 → 状态更新 · 合规网关</p>
+    </header>
+
+    <main class="main">
+      <!-- 流程图区域 -->
+      <section class="flow-section">
+        <h2>闭环流程图</h2>
+        <div class="flow-container">
+          <div class="flow-diagram" id="flowDiagram">
+            <div class="node" data-step="1" id="node1">
+              <span class="node-label">1</span>
+              <span class="node-title">线下估值</span>
+              <span class="node-desc">Valuator 获取美债价格，计算 NAV，构造 NAVReport</span>
+            </div>
+            <div class="arrow down" aria-hidden="true"></div>
+            <div class="node" data-step="2" id="node2">
+              <span class="node-label">2</span>
+              <span class="node-title">数据签名</span>
+              <span class="node-desc">M-of-N 授权 Signer 对 report 签名，防伪造与重放</span>
+            </div>
+            <div class="arrow down" aria-hidden="true"></div>
+            <div class="node" data-step="3" id="node3">
+              <span class="node-label">3</span>
+              <span class="node-title">链上合约验证</span>
+              <span class="node-desc">校验签名、nonce、timestamp、max_staleness</span>
+            </div>
+            <div class="arrow down" aria-hidden="true"></div>
+            <div class="node" data-step="4" id="node4">
+              <span class="node-label">4</span>
+              <span class="node-title">状态更新</span>
+              <span class="node-desc">更新 Oracle PDA：current_nav, last_updated；供赎回/申购定价</span>
+            </div>
+            <div class="arrow loop" aria-hidden="true">
+              <span class="loop-label">下一日估值</span>
+            </div>
+          </div>
+
+          <!-- 合规网关侧支 -->
+          <div class="compliance-branch" id="complianceBranch">
+            <div class="branch-connector"></div>
+            <div class="node compliance-node" id="nodeCompliance">
+              <span class="node-label">C</span>
+              <span class="node-title">Compliance Gateway</span>
+              <span class="node-desc">Transfer/Mint/Redeem 前检查接收方白名单，非白名单则 revert</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-controls">
+          <button type="button" class="btn btn-primary" id="btnRunFlow">逐步执行流程</button>
+          <button type="button" class="btn btn-secondary" id="btnReset">重置</button>
+        </div>
+      </section>
+
+      <!-- 合规网关演示 -->
+      <section class="demo-section">
+        <h2>Compliance Gateway 演示</h2>
+        <p class="demo-desc">模拟：某地址尝试接收 RWA 代币时，合约是否放行（白名单检查）。</p>
+        <div class="demo-box">
+          <label for="addressInput">接收方地址</label>
+          <input type="text" id="addressInput" placeholder="例如：7xKX... 或 输入 white / black 模拟" />
+          <button type="button" class="btn btn-primary" id="btnCheck">检查是否允许接收</button>
+          <div class="demo-result" id="demoResult"></div>
+        </div>
+        <div class="whitelist-hint" id="whitelistHint">
+          预设：包含 <code>white</code> 的地址为白名单；<code>black</code> 为黑名单示例；其他随机。
+        </div>
+      </section>
+
+      <!-- 当前状态摘要 -->
+      <section class="state-section">
+        <h2>当前状态摘要</h2>
+        <div class="state-grid" id="stateGrid">
+          <div class="state-card">
+            <span class="state-key">current_nav</span>
+            <span class="state-value" id="stateNav">—</span>
+          </div>
+          <div class="state-card">
+            <span class="state-key">last_updated</span>
+            <span class="state-value" id="stateUpdated">—</span>
+          </div>
+          <div class="state-card">
+            <span class="state-key">flow_step</span>
+            <span class="state-value" id="stateStep">0</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>设计说明见 <code>docs/NAV_RWA_DESIGN.md</code> · Solana RWA NAV Oracle & Compliance Gateway</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

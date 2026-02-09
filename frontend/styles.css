@@ -1,0 +1,390 @@
+:root {
+  --bg: #0d0f14;
+  --surface: #151922;
+  --surface2: #1c2129;
+  --border: #2a3142;
+  --text: #e6e9f0;
+  --text-muted: #8b92a8;
+  --accent: #9945ff;
+  --accent-dim: #7b2cce;
+  --green: #14f195;
+  --red: #ff6b6b;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.root {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.main {
+  flex: 1;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+}
+
+.flow-section {
+  margin-bottom: 2.5rem;
+}
+
+.flow-container {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 1rem;
+}
+
+.flow-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.node {
+  width: 100%;
+  max-width: 420px;
+  padding: 1rem 1.25rem;
+  background: var(--surface2);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  text-align: center;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.node .node-label {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.node .node-title {
+  display: block;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.node .node-desc {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.node.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(153, 69, 255, 0.2);
+}
+
+.node.active .node-label {
+  background: var(--accent);
+}
+
+.node.done {
+  border-color: var(--green);
+}
+
+.node.done .node-label {
+  background: var(--green);
+  color: var(--bg);
+}
+
+.arrow {
+  width: 2px;
+  height: 24px;
+  background: var(--border);
+  position: relative;
+}
+
+.arrow.down::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--border);
+}
+
+.arrow.active {
+  background: var(--accent);
+}
+
+.arrow.active::after {
+  border-top-color: var(--accent);
+}
+
+.arrow.loop {
+  height: 40px;
+  margin-top: 0.5rem;
+}
+
+.loop-label {
+  position: absolute;
+  left: 50%;
+  bottom: -1.5rem;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Compliance 侧支 */
+.compliance-branch {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.branch-connector {
+  width: 24px;
+  height: 2px;
+  background: var(--border);
+}
+
+.compliance-node {
+  max-width: 260px;
+}
+
+.compliance-node .node-label {
+  background: #0ea5e9;
+}
+
+.compliance-node.active .node-label {
+  background: #0ea5e9;
+}
+
+.flow-controls {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* Demo 区域 */
+.demo-section {
+  margin-bottom: 2.5rem;
+}
+
+.demo-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+.demo-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.demo-box label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+}
+
+.demo-box input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface2);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.demo-box input::placeholder {
+  color: var(--text-muted);
+}
+
+.demo-box input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.demo-box .btn {
+  margin-bottom: 0.75rem;
+}
+
+.demo-result {
+  min-height: 2.5rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.demo-result.empty {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.demo-result.allowed {
+  background: rgba(20, 241, 149, 0.12);
+  border: 1px solid var(--green);
+  color: var(--green);
+}
+
+.demo-result.blocked {
+  background: rgba(255, 107, 107, 0.12);
+  border: 1px solid var(--red);
+  color: var(--red);
+}
+
+.whitelist-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.whitelist-hint code {
+  background: var(--surface2);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+
+/* 状态摘要 */
+.state-section {
+  margin-bottom: 2rem;
+}
+
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.state-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.state-key {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.state-value {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.footer {
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer code {
+  background: var(--surface2);
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+}
+
+@media (max-width: 700px) {
+  .compliance-branch {
+    position: static;
+    transform: none;
+    margin-top: 1rem;
+    justify-content: center;
+  }
+
+  .branch-connector {
+    display: none;
+  }
+}
